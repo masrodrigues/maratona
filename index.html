@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maratona</title>
+    <link rel="preconnect" href="https://api.tvmaze.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme="light">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard" aria-label="Maratona">
+          <span class="brand-mark">M</span>
+          <span>
+            <strong>Maratona</strong>
+            <small>Organizador pessoal</small>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Principal">
+          <a href="#dashboard" data-route="dashboard" class="nav-link active">
+            <span>Dashboard</span>
+          </a>
+          <a href="#search" data-route="search" class="nav-link">
+            <span>Buscar séries</span>
+          </a>
+          <a href="#library" data-route="library" class="nav-link">
+            <span>Minha lista</span>
+          </a>
+        </nav>
+
+        <div class="account-panel" id="accountPanel"></div>
+      </aside>
+
+      <main class="main">
+        <section class="auth-view" id="authView">
+          <div class="auth-media" aria-hidden="true">
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/0/2400.jpg" alt="" />
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/190/476117.jpg" alt="" />
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/490/1226764.jpg" alt="" />
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/413/1034988.jpg" alt="" />
+            <img src="https://static.tvmaze.com/uploads/images/original_untouched/501/1253515.jpg" alt="" />
+          </div>
+          <div class="auth-copy">
+            <button class="auth-theme-toggle theme-toggle" type="button" data-action="toggle-theme" title="Tema escuro" aria-label="Tema escuro"></button>
+            <p class="eyebrow">MVP funcional</p>
+            <h1>Maratona</h1>
+            <p>
+              Controle séries, temporadas e episódios assistidos em uma biblioteca pessoal com
+              progresso automático.
+            </p>
+          </div>
+
+          <form class="auth-form" id="authForm">
+            <div class="auth-tabs" role="tablist" aria-label="Modo de acesso">
+              <button type="button" class="tab-button active" data-auth-mode="login">Entrar</button>
+              <button type="button" class="tab-button" data-auth-mode="register">Criar conta</button>
+            </div>
+
+            <label class="field register-only">
+              <span>Nome</span>
+              <input type="text" id="nameInput" autocomplete="name" placeholder="Seu nome" />
+            </label>
+
+            <label class="field">
+              <span>E-mail</span>
+              <input type="email" id="emailInput" autocomplete="email" required placeholder="voce@email.com" />
+            </label>
+
+            <label class="field">
+              <span>Senha</span>
+              <input type="password" id="passwordInput" autocomplete="current-password" required placeholder="Minimo de 6 caracteres" />
+            </label>
+
+            <button class="primary-button" type="submit" id="authSubmit">Entrar</button>
+            <p class="form-message" id="authMessage" role="status"></p>
+          </form>
+        </section>
+
+        <section class="workspace hidden" id="workspace">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow" id="routeEyebrow">Dashboard</p>
+              <h2 id="routeTitle">Sua atividade</h2>
+            </div>
+            <form class="quick-search" id="quickSearchForm">
+              <input type="search" id="quickSearchInput" placeholder="Buscar série" aria-label="Buscar série" />
+              <button type="submit">Buscar</button>
+            </form>
+          </header>
+
+          <div class="view" id="dashboardView"></div>
+          <div class="view hidden" id="searchView"></div>
+          <div class="view hidden" id="libraryView"></div>
+          <div class="view hidden" id="detailsView"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <div class="empty-state">
+        <h3></h3>
+        <p></p>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

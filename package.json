@@ -1,0 +1,13 @@
+{
+  "name": "maratona",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Organizador pessoal de series",
+  "scripts": {
+    "start": "node server.js",
+    "migrate:supabase": "node scripts/migrate-local-state.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
